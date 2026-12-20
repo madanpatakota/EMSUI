@@ -65,7 +65,8 @@ API: https://mdems-f4dre4a8ceayg0cm.southindia-01.azurewebsites.net/swagger
 (All paths start with `/api/Employee/api`.)
 
 - **Local development**: `ng serve` uses `proxy.conf.json` to forward `/api` calls to Azure, so CORS is not needed on your machine.
-- **Production build**: the app calls Azure directly, so the API must enable CORS for the site's address.
+- **Production**: the site is on Azure Static Web Apps (https://proud-sea-030da4810.5.azurestaticapps.net) and calls the API directly. The API allows this address in its CORS policy (`Program.cs`). If the site address changes, add the new one there.
+- **Page refresh on Static Web Apps**: `public/staticwebapp.config.json` sends every URL (like `/employees/5`) to `index.html`, so Angular routing works after a refresh.
 - **Salary in headers**: browsers can't send the `₹` symbol in an HTTP header, so type the salary without `₹` (e.g. `100000`). The API ignores `₹` when comparing.
 
 ## Development server
