@@ -2,7 +2,7 @@
 <nav class="navbar navbar-expand navbar-dark bg-primary mb-4">
   <div class="container">
     <!-- Logo + app name. logo.svg is in the "public" folder, so it is served at /logo.svg -->
-    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/employees">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
       <img src="logo.svg" alt="EMS logo" width="40" height="40" />
       <span class="lh-1">
         <span class="fw-bold d-block">EMS</span>
@@ -13,6 +13,16 @@
     </a>
 
     <ul class="navbar-nav">
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Home
+        </a>
+      </li>
       <li class="nav-item">
         <a
           class="nav-link"

@@ -18,6 +18,7 @@ src/
     │   └── components/           # page-header, loader, toast-container, not-found
     ├── layout/                   # main-layout = Bootstrap navbar + page
     ├── features/
+    │   ├── home/                 # Home page ( / ): welcome, summary numbers, quick links
     │   └── employees/            # Employee module (lazy loaded at /employees)
     │       ├── models/           # Employee interface (same as the C# class)
     │       ├── services/
