@@ -11,8 +11,8 @@ import { Employee } from '../models/employee.model';
  * Each method name matches the C# action name so they are easy to find.
  *
  * How parameters are sent from Angular:
- *   [FromRoute]  -> part of the URL          /employees/5
- *   [FromQuery]  -> HttpParams               /employees/byname?name=Amit
+ *   [FromRoute]  -> part of the URL          /api/employee/5
+ *   [FromQuery]  -> HttpParams               /api/employee/byname?name=Amit
  *   [FromHeader] -> HttpHeaders              position: HR Manager
  *   [FromBody]   -> second argument (JSON)   http.post(url, employee)
  */
@@ -31,46 +31,46 @@ export class EmployeeService {
   // Searches by name or position return a LIST (Employee[]), because many employees can match.
   // Searches that use the id return ONE employee, because ids are unique.
 
-  /** GET /employees  -> no parameters, returns every employee */
+  /** GET /api/employee  -> no parameters, returns every employee */
   getAllEmployees(): Observable<Employee[]> {
     return this.http.get<Employee[]>(this.baseUrl);
   }
 
-  /** GET /employees/{id}  -> 1 x [FromRoute] */
+  /** GET /api/employee/{id}  -> 1 x [FromRoute] */
   getEmployeeById(id: number): Observable<Employee> {
     return this.http.get<Employee>(`${this.baseUrl}/${id}`);
   }
 
-  /** GET /employees/{id}/{position}  -> 2 x [FromRoute] */
+  /** GET /api/employee/{id}/{position}  -> 2 x [FromRoute] */
   getEmployeeByIdAndPosition(id: number, position: string): Observable<Employee> {
     return this.http.get<Employee>(`${this.baseUrl}/${id}/${encodeURIComponent(position)}`);
   }
 
-  /** GET /employees/byname?name=...  -> 1 x [FromQuery] */
+  /** GET /api/employee/byname?name=...  -> 1 x [FromQuery] */
   getEmployeeByName(name: string): Observable<Employee[]> {
     const params = new HttpParams().set('name', name);
     return this.http.get<Employee[]>(`${this.baseUrl}/byname`, { params });
   }
 
-  /** GET /employees/bynameandposition?name=...&position=...  -> 2 x [FromQuery] */
+  /** GET /api/employee/bynameandposition?name=...&position=...  -> 2 x [FromQuery] */
   getEmployeeByNameAndPosition(name: string, position: string): Observable<Employee[]> {
     const params = new HttpParams().set('name', name).set('position', position);
     return this.http.get<Employee[]>(`${this.baseUrl}/bynameandposition`, { params });
   }
 
-  /** GET /employees/byposition  (header: position)  -> 1 x [FromHeader] */
+  /** GET /api/employee/byposition  (header: position)  -> 1 x [FromHeader] */
   getEmployeeByPosition(position: string): Observable<Employee[]> {
     const headers = new HttpHeaders().set('position', position);
     return this.http.get<Employee[]>(`${this.baseUrl}/byposition`, { headers });
   }
 
-  /** GET /employees/bypositionandsalary  (headers: position, salary)  -> 2 x [FromHeader] */
+  /** GET /api/employee/bypositionandsalary  (headers: position, salary)  -> 2 x [FromHeader] */
   getEmployeeByPositionAndSalary(position: string, salary: string): Observable<Employee[]> {
     const headers = new HttpHeaders().set('position', position).set('salary', salary);
     return this.http.get<Employee[]>(`${this.baseUrl}/bypositionandsalary`, { headers });
   }
 
-  /** GET /employees/{id}/details?name=...  (header: position)  -> Route + Query + Header */
+  /** GET /api/employee/{id}/details?name=...  (header: position)  -> Route + Query + Header */
   getEmployeeDetails(id: number, name: string, position: string): Observable<Employee> {
     const params = new HttpParams().set('name', name);
     const headers = new HttpHeaders().set('position', position);
@@ -79,22 +79,22 @@ export class EmployeeService {
 
   // ---------------- POST / PUT / PATCH / DELETE ----------------
 
-  /** POST /employees  -> [FromBody] */
+  /** POST /api/employee  -> [FromBody] */
   createEmployee(employee: Employee): Observable<Employee> {
     return this.http.post<Employee>(this.baseUrl, employee, this.quiet);
   }
 
-  /** PUT /employees/{id}  -> [FromRoute] + [FromBody]. Replaces all fields. */
+  /** PUT /api/employee/{id}  -> [FromRoute] + [FromBody]. Replaces all fields. */
   updateEmployee(id: number, employee: Employee): Observable<void> {
     return this.http.put<void>(`${this.baseUrl}/${id}`, employee, this.quiet);
   }
 
-  /** PATCH /employees/{id}  -> [FromRoute] + [FromBody]. Only non-empty fields are changed. */
+  /** PATCH /api/employee/{id}  -> [FromRoute] + [FromBody]. Only non-empty fields are changed. */
   patchEmployee(id: number, changes: Partial<Employee>): Observable<void> {
     return this.http.patch<void>(`${this.baseUrl}/${id}`, changes, this.quiet);
   }
 
-  /** DELETE /employees/{id}  -> [FromRoute] */
+  /** DELETE /api/employee/{id}  -> [FromRoute] */
   deleteEmployee(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`, this.quiet);
   }

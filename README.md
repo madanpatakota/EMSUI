@@ -49,20 +49,20 @@ API: https://mdems-f4dre4a8ceayg0cm.southindia-01.azurewebsites.net/swagger
 
 | Page | Endpoint | Parameter binding |
 | --- | --- | --- |
-| All employees list (default) | `GET /employees` | none |
-| Search: By Id | `GET /employees/{id}` | FromRoute |
-| Search: By Id + Position | `GET /employees/{id}/{position}` | FromRoute x2 |
-| Search: By Name | `GET /employees/byname?name=` | FromQuery |
-| Search: By Name + Position | `GET /employees/bynameandposition` | FromQuery x2 |
-| Search: By Position | `GET /employees/byposition` | FromHeader |
-| Search: By Position + Salary | `GET /employees/bypositionandsalary` | FromHeader x2 |
-| Search: Details | `GET /employees/{id}/details` | FromRoute + FromQuery + FromHeader |
-| Add employee | `POST /employees` | FromBody |
-| Edit employee | `PUT /employees/{id}` | FromRoute + FromBody |
-| Detail: update salary | `PATCH /employees/{id}` | FromRoute + FromBody |
-| Detail: delete | `DELETE /employees/{id}` | FromRoute |
+| All employees list (default) | `GET /employee` | none |
+| Search: By Id | `GET /employee/{id}` | FromRoute |
+| Search: By Id + Position | `GET /employee/{id}/{position}` | FromRoute x2 |
+| Search: By Name | `GET /employee/byname?name=` | FromQuery |
+| Search: By Name + Position | `GET /employee/bynameandposition` | FromQuery x2 |
+| Search: By Position | `GET /employee/byposition` | FromHeader |
+| Search: By Position + Salary | `GET /employee/bypositionandsalary` | FromHeader x2 |
+| Search: Details | `GET /employee/{id}/details` | FromRoute + FromQuery + FromHeader |
+| Add employee | `POST /employee` | FromBody |
+| Edit employee | `PUT /employee/{id}` | FromRoute + FromBody |
+| Detail: update salary | `PATCH /employee/{id}` | FromRoute + FromBody |
+| Detail: delete | `DELETE /employee/{id}` | FromRoute |
 
-(All paths start with `/api/Employee/api`.)
+(All paths start with `/api/employee`, for example `GET /api/employee/5`.)
 
 - **Local development**: `ng serve` uses `proxy.conf.json` to forward `/api` calls to Azure, so CORS is not needed on your machine.
 - **Production**: the site is on Azure Static Web Apps (https://proud-sea-030da4810.5.azurestaticapps.net) and calls the API directly. The API allows this address in its CORS policy (`Program.cs`). If the site address changes, add the new one there.

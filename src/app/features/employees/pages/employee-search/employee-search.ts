@@ -41,41 +41,46 @@ export class EmployeeSearch {
   private notification = inject(NotificationService);
 
   searchOptions: SearchOption[] = [
-    { value: 'id', label: 'By Id', endpoint: 'GET /employees/{id}  [FromRoute]', fields: ['id'] },
+    {
+      value: 'id',
+      label: 'By Id',
+      endpoint: 'GET /api/employee/{id}  [FromRoute]',
+      fields: ['id'],
+    },
     {
       value: 'idAndPosition',
       label: 'By Id + Position',
-      endpoint: 'GET /employees/{id}/{position}  [FromRoute] x2',
+      endpoint: 'GET /api/employee/{id}/{position}  [FromRoute] x2',
       fields: ['id', 'position'],
     },
     {
       value: 'name',
       label: 'By Name',
-      endpoint: 'GET /employees/byname?name=  [FromQuery]',
+      endpoint: 'GET /api/employee/byname?name=  [FromQuery]',
       fields: ['name'],
     },
     {
       value: 'nameAndPosition',
       label: 'By Name + Position',
-      endpoint: 'GET /employees/bynameandposition?name=&position=  [FromQuery] x2',
+      endpoint: 'GET /api/employee/bynameandposition?name=&position=  [FromQuery] x2',
       fields: ['name', 'position'],
     },
     {
       value: 'position',
       label: 'By Position',
-      endpoint: 'GET /employees/byposition  [FromHeader] position',
+      endpoint: 'GET /api/employee/byposition  [FromHeader] position',
       fields: ['position'],
     },
     {
       value: 'positionAndSalary',
       label: 'By Position + Salary',
-      endpoint: 'GET /employees/bypositionandsalary  [FromHeader] position, salary',
+      endpoint: 'GET /api/employee/bypositionandsalary  [FromHeader] position, salary',
       fields: ['position', 'salary'],
     },
     {
       value: 'details',
       label: 'Details (Id + Name + Position)',
-      endpoint: 'GET /employees/{id}/details?name=  [FromRoute] + [FromQuery] + [FromHeader]',
+      endpoint: 'GET /api/employee/{id}/details?name=  [FromRoute] + [FromQuery] + [FromHeader]',
       fields: ['id', 'name', 'position'],
     },
   ];

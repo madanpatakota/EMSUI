@@ -82,7 +82,12 @@ export class EmployeeStore {
       list.map((employee) => (employee.id === id ? { ...employee, salary } : employee)),
     );
 
-    this.sendToServer('PATCH', this.api.patchEmployee(id, { salary }));
+    // The API checks that Name and Position are filled in, even for PATCH.
+    // So we send the whole employee with the new salary. The server only changes fields that are not empty.
+    const changed = this.getEmployee(id);
+    if (changed) {
+      this.sendToServer('PATCH', this.api.patchEmployee(id, changed));
+    }
   }
 
   /** DELETE: removes an employee. */
