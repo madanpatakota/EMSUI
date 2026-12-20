@@ -1,0 +1,103 @@
+<app-page-header
+  [title]="isEditMode ? 'Edit Employee' : 'Add Employee'"
+  [subtitle]="
+    isEditMode ? 'Change the details and click Update' : 'Fill in the details and click Save'
+  "
+/>
+
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <!-- novalidate: let Angular show the messages instead of the browser -->
+        <form [formGroup]="employeeForm" (ngSubmit)="save()" novalidate>
+          <!-- Name -->
+          <div class="mb-3">
+            <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+            <input
+              id="name"
+              class="form-control"
+              [class.is-invalid]="isInvalid('name')"
+              formControlName="name"
+              placeholder="e.g. Amit Sharma"
+            />
+            @if (isInvalid('name')) {
+              <div class="invalid-feedback">
+                @if (hasError('name', 'required')) {
+                  Name is required.
+                } @else if (hasError('name', 'minlength')) {
+                  Name must have at least 3 letters.
+                } @else if (hasError('name', 'maxlength')) {
+                  Name can have at most 50 letters.
+                } @else if (hasError('name', 'pattern')) {
+                  Name can contain only letters and spaces.
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Position -->
+          <div class="mb-3">
+            <label for="position" class="form-label"
+              >Position <span class="text-danger">*</span></label
+            >
+            <input
+              id="position"
+              class="form-control"
+              [class.is-invalid]="isInvalid('position')"
+              formControlName="position"
+              placeholder="e.g. Software Engineer"
+            />
+            @if (isInvalid('position')) {
+              <div class="invalid-feedback">
+                @if (hasError('position', 'required')) {
+                  Position is required.
+                } @else if (hasError('position', 'minlength')) {
+                  Position must have at least 2 letters.
+                } @else if (hasError('position', 'maxlength')) {
+                  Position can have at most 50 letters.
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Salary -->
+          <div class="mb-4">
+            <label for="salary" class="form-label"
+              >Monthly Salary <span class="text-danger">*</span></label
+            >
+            <div class="input-group has-validation">
+              <span class="input-group-text">₹</span>
+              <input
+                id="salary"
+                type="number"
+                class="form-control"
+                [class.is-invalid]="isInvalid('salary')"
+                formControlName="salary"
+                placeholder="e.g. 80000"
+              />
+              @if (isInvalid('salary')) {
+                <div class="invalid-feedback">
+                  @if (hasError('salary', 'required')) {
+                    Salary is required.
+                  } @else if (hasError('salary', 'min')) {
+                    Salary must be at least ₹1000.
+                  } @else if (hasError('salary', 'max')) {
+                    Salary can be at most ₹1,00,00,000.
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2">
+            <a class="btn btn-outline-secondary" routerLink="/employees">Cancel</a>
+            <button type="submit" class="btn btn-primary">
+              {{ isEditMode ? 'Update' : 'Save' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

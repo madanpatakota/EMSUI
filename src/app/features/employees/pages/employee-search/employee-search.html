@@ -1,0 +1,136 @@
+<app-page-header
+  title="Search Employees"
+  subtitle="Try each GET endpoint of the API (results come from the server)"
+/>
+
+<div class="row g-4">
+  <!-- Search form -->
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <form [formGroup]="searchForm" (ngSubmit)="search()" novalidate>
+          <div class="mb-3">
+            <label for="searchType" class="form-label">Search type</label>
+            <select id="searchType" class="form-select" formControlName="searchType">
+              @for (option of searchOptions; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+            <div class="form-text">
+              <code>{{ selectedOption.endpoint }}</code>
+            </div>
+          </div>
+
+          <div class="row">
+            @if (showField('id')) {
+              <div class="col-md-6 mb-3">
+                <label for="id" class="form-label">Id</label>
+                <input
+                  id="id"
+                  type="number"
+                  class="form-control"
+                  formControlName="id"
+                  placeholder="e.g. 1"
+                />
+              </div>
+            }
+
+            @if (showField('name')) {
+              <div class="col-md-6 mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input
+                  id="name"
+                  class="form-control"
+                  formControlName="name"
+                  placeholder="e.g. Amit Sharma"
+                />
+              </div>
+            }
+
+            @if (showField('position')) {
+              <div class="col-md-6 mb-3">
+                <label for="position" class="form-label">Position</label>
+                <input
+                  id="position"
+                  class="form-control"
+                  formControlName="position"
+                  placeholder="e.g. Software Engineer"
+                />
+              </div>
+            }
+
+            @if (showField('salary')) {
+              <div class="col-md-6 mb-3">
+                <label for="salary" class="form-label">Salary</label>
+                <input
+                  id="salary"
+                  class="form-control"
+                  formControlName="salary"
+                  placeholder="e.g. 80000"
+                />
+                <div class="form-text">Sent as a header, so the ₹ symbol is not allowed.</div>
+              </div>
+            }
+          </div>
+
+          <button type="submit" class="btn btn-primary" [disabled]="isSearching()">
+            @if (isSearching()) {
+              <span class="spinner-border spinner-border-sm me-1"></span> Searching…
+            } @else {
+              Search
+            }
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="col-12">
+    @if (results().length > 0) {
+      <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white d-flex justify-content-between">
+          <span>Employees found</span>
+          <span class="badge text-bg-light">{{ results().length }}</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover table-striped align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Salary</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (employee of results(); track employee.id) {
+                <tr>
+                  <td>{{ employee.id }}</td>
+                  <td>{{ employee.name }}</td>
+                  <td>{{ employee.position }}</td>
+                  <td>{{ employee.salary }}</td>
+                  <td class="text-end">
+                    <a
+                      class="btn btn-sm btn-outline-primary"
+                      [routerLink]="['/employees', employee.id]"
+                    >
+                      Open details
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    } @else if (hasSearched()) {
+      <div class="alert alert-secondary">No employee matched your search.</div>
+    } @else {
+      <div class="alert alert-light border">
+        Choose a search type, fill in the boxes and click Search.
+      </div>
+    }
+  </div>
+</div>

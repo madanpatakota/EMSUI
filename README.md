@@ -2,6 +2,72 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
 
+## Project structure
+
+UI: **Bootstrap 5** (classes only, almost no custom CSS). Forms: **Reactive Forms** with validation.
+
+```
+src/
+├── environments/                 # API address for dev (proxy) and prod (Azure)
+└── app/
+    ├── core/                     # Used by the whole app, created once
+    │   ├── constants/            # EMPLOYEE_API base path
+    │   ├── interceptors/         # loading (top progress bar), error (red message)
+    │   └── services/             # LoadingService, NotificationService
+    ├── shared/                   # Reusable UI pieces
+    │   └── components/           # page-header, loader, toast-container, not-found
+    ├── layout/                   # main-layout = Bootstrap navbar + page
+    ├── features/
+    │   └── employees/            # Employee module (lazy loaded at /employees)
+    │       ├── models/           # Employee interface (same as the C# class)
+    │       ├── services/
+    │       │   ├── employee.service.ts  # HTTP calls: one method per API action
+    │       │   └── employee-store.ts    # keeps the employee list in Angular (state)
+    │       ├── pages/
+    │       │   ├── employee-list/    # /employees           all employees (default page)
+    │       │   ├── employee-form/    # /employees/new       add (POST)
+    │       │   │                     # /employees/:id/edit  edit (PUT)
+    │       │   ├── employee-detail/  # /employees/:id       view, update salary (PATCH), delete
+    │       │   └── employee-search/  # /employees/search    the 7 GET endpoints
+    │       └── employees.routes.ts
+    ├── app.routes.ts             # top-level routes
+    └── app.config.ts             # router + HttpClient + interceptors
+```
+
+### Where the data lives (state)
+
+The API does not save changes yet (it creates a new list on every request).
+So `EmployeeStore` loads the list once and keeps it in Angular. Add, edit and delete
+change that list, and every page reads from it. The API is still called for each
+action, so you can see the requests in the browser's Network tab.
+Refreshing the browser (F5) or clicking **Reload from server** starts over from the API's list.
+
+
+### Backend
+
+API: https://mdems-f4dre4a8ceayg0cm.southindia-01.azurewebsites.net/swagger
+
+| Page | Endpoint | Parameter binding |
+| --- | --- | --- |
+| All employees list (default) | `GET /employees` | none |
+| Search: By Id | `GET /employees/{id}` | FromRoute |
+| Search: By Id + Position | `GET /employees/{id}/{position}` | FromRoute x2 |
+| Search: By Name | `GET /employees/byname?name=` | FromQuery |
+| Search: By Name + Position | `GET /employees/bynameandposition` | FromQuery x2 |
+| Search: By Position | `GET /employees/byposition` | FromHeader |
+| Search: By Position + Salary | `GET /employees/bypositionandsalary` | FromHeader x2 |
+| Search: Details | `GET /employees/{id}/details` | FromRoute + FromQuery + FromHeader |
+| Add employee | `POST /employees` | FromBody |
+| Edit employee | `PUT /employees/{id}` | FromRoute + FromBody |
+| Detail: update salary | `PATCH /employees/{id}` | FromRoute + FromBody |
+| Detail: delete | `DELETE /employees/{id}` | FromRoute |
+
+(All paths start with `/api/Employee/api`.)
+
+- **Local development**: `ng serve` uses `proxy.conf.json` to forward `/api` calls to Azure, so CORS is not needed on your machine.
+- **Production build**: the app calls Azure directly, so the API must enable CORS for the site's address.
+- **Salary in headers**: browsers can't send the `₹` symbol in an HTTP header, so type the salary without `₹` (e.g. `100000`). The API ignores `₹` when comparing.
+
 ## Development server
 
 To start a local development server, run:

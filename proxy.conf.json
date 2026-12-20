@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://mdems-f4dre4a8ceayg0cm.southindia-01.azurewebsites.net",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

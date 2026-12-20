@@ -1,1 +1,5 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+  All styling comes from Bootstrap (added in angular.json -> "styles").
+  Use Bootstrap classes in the HTML (btn, card, table, form-control, ...).
+  Add your own CSS here only when Bootstrap has no class for it.
+*/

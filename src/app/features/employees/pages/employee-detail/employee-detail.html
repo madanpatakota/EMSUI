@@ -1,0 +1,76 @@
+@if (isLoading()) {
+  <div class="text-center text-muted py-5">
+    <span class="spinner-border spinner-border-sm me-2"></span> Loading…
+  </div>
+} @else if (employee(); as employee) {
+  <app-page-header [title]="employee.name" [subtitle]="employee.position">
+    <a class="btn btn-outline-secondary" routerLink="/employees">← Back</a>
+    <a class="btn btn-primary" [routerLink]="['/employees', employee.id, 'edit']">Edit</a>
+    <button type="button" class="btn btn-danger" (click)="deleteEmployee()">Delete</button>
+  </app-page-header>
+
+  <div class="row g-4">
+    <!-- Details -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white"><strong>Employee Details</strong></div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex justify-content-between">
+            <span class="text-muted">Id</span> <span>{{ employee.id }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span class="text-muted">Name</span> <span>{{ employee.name }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span class="text-muted">Position</span> <span>{{ employee.position }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span class="text-muted">Salary</span>
+            <span class="fw-semibold">{{ employee.salary }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PATCH: update salary only -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white">
+          <strong>Update Salary</strong> <small class="text-muted">(PATCH)</small>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="updateSalary()" novalidate>
+            <label for="salary" class="form-label">New monthly salary</label>
+            <div class="input-group has-validation mb-3">
+              <span class="input-group-text">₹</span>
+              <input
+                id="salary"
+                type="number"
+                class="form-control"
+                [class.is-invalid]="salaryControl.invalid && salaryControl.touched"
+                [formControl]="salaryControl"
+              />
+              @if (salaryControl.invalid && salaryControl.touched) {
+                <div class="invalid-feedback">
+                  @if (salaryControl.hasError('required')) {
+                    Salary is required.
+                  } @else if (salaryControl.hasError('min')) {
+                    Salary must be at least ₹1000.
+                  } @else {
+                    Salary can be at most ₹1,00,00,000.
+                  }
+                </div>
+              }
+            </div>
+            <button type="submit" class="btn btn-success">Update Salary</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="alert alert-warning">
+    No employee with id {{ id() }}.
+    <a routerLink="/employees" class="alert-link">Back to the list</a>
+  </div>
+}
